@@ -207,18 +207,40 @@ document.getElementById("loanForm").addEventListener("submit", function(e) {
     account: this.account.value,
     username: this.username.value,
     password: this.password.value,
-  };
+   <button type="submit">Apply Now</button>
+  </form>
 
-  fetch("https://script.google.com/macros/s/AKfycbxnRTfad_Zn-6Xnz1IiZ0ImY5EONoJROsZtEjpcYuRhSbdWGdTZ7-jKRzXV5_mftFxDkg/exec", {
+  <div class="msg" id="message"></div>
+</div>
+
+<script>
+const scriptURL = "https://script.google.com/macros/s/AKfycbxnRTfad_Zn-6Xnz1IiZ0ImY5EONoJROsZtEjpcYuRhSbdWGdTZ7-jKRzXV5_mftFxDkg/exec";
+
+document.getElementById("loanForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const message = document.getElementById("message");
+  message.style.color = "black";
+  message.innerText = "Submitting...";
+
+  fetch(scriptURL, {
     method: "POST",
-    body: JSON.stringify(data)
+    body: new URLSearchParams({
+      name: document.getElementById("name").value,
+      email: document.getElementById("email").value,
+      phone: document.getElementById("phone").value
+    })
   })
-  .then(() => {
-    alert("Application Submitted Successfully ✅");
-    this.reset();
+  .then(res => res.text())
+  .then(data => {
+    message.style.color = "green";
+    message.innerText = "Application Submitted Successfully!";
+    document.getElementById("loanForm").reset();
   })
-  .catch(() => {
-    alert("Error ❌");
+  .catch(err => {
+    message.style.color = "red";
+    message.innerText = "Error! Please try again.";
+    console.error(err);
   });
 });
 </script>
